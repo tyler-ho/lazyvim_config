@@ -3,5 +3,6 @@
 -- Add any additional keymaps here
 
 vim.keymap.set("i", "jj", "<esc>")
-vim.keymap.set("i", "jk", "<esc>")
-vim.keymap.set("i", "kj", "<esc>")
+vim.keymap.set("n", "<leader>h", function()
+  Snacks.dashboard.open()
+end, { desc = "Open dashboard" })
