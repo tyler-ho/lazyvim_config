@@ -1336,5 +1336,11 @@ add(true, { trig = "tayl", wordTrig = false, desc = "Taylor expansion" }, {
 }, { condition = cond_math, show_condition = cond_math })
 add(true, "too", { t("\\to") }, { condition = cond_math, show_condition = cond_math })
 add(true, "vdash", { t("\\vdash") }, { condition = cond_math, show_condition = cond_math })
+add(
+  true,
+  "dfrac",
+  { t("\\dfrac{"), i(1), t("}{"), i(2), t("}"), i(3) },
+  { condition = cond_math, show_condition = cond_math }
+)
 
 return snippets, autosnippets
