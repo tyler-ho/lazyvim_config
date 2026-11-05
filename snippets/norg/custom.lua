@@ -1,10 +1,10 @@
--- ~/.config/nvim/luasnippets/norg/custom.lua
+-- ~/.config/nvim/snippets/norg/custom.lua
 -- Hand-written Norg snippets. Not touched by the converter.
 local ls = require("luasnip")
 local s, t, i, f = ls.snippet, ls.text_node, ls.insert_node, ls.function_node
 local d, sn = ls.dynamic_node, ls.snippet_node
 local rep = require("luasnip.extras").rep
-local nm = require("norg_math")
+local nm = require("util.norg_math")
 
 local PRIO = 1100 -- beats the converted snippets (1000) and auto-subscript (999)
 local snippets, autosnippets = {}, {}

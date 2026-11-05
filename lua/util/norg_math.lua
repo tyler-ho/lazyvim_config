@@ -1,6 +1,5 @@
--- ~/.config/nvim/lua/norg_math.lua
--- Shared context detection for Norg math snippets (used by custom.lua, and by
--- norg.lua once the converter's header requires this module).
+-- ~/.config/nvim/lua/util/norg_math.lua
+-- Shared context detection for Norg math snippets (used by snippets/norg/custom.lua).
 local M = {}
 
 -- Commands whose braced argument is text, not math: math snippets stay quiet inside.
