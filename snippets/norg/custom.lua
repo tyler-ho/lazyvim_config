@@ -148,7 +148,10 @@ add(
 )
 add(true, "rnd", { t("\\lfloor "), i(1), t(" \\rceil "), i(2) }, MW, M_)
 add(true, "pmod", { t("\\pmod{"), i(1, "q"), t("} "), i(2) }, MW, M_)
-add(true, "bmod", { t("\\bmod ") }, MW, M_)
+add(true, "bmod", { t("\\bmod") }, MW, M_)
+add(true, { trig = "mod", priority = PRIO - 50 }, { t("\\bmod") }, MW, M_) -- below pmod/bmod
 add(true, "samp", { t("\\xleftarrow{\\$} ") }, MW, M_)
+add(true, "QFT", { t("\\mathrm{QFT}") }, M_, M_)
+add(true, "qftq", { t("\\mathrm{QFT}_{q}") }, M_, M_)
 
 return snippets, autosnippets

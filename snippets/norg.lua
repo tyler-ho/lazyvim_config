@@ -651,6 +651,18 @@ add(
 add(true, { trig = "->", wordTrig = false }, { t({ "\\to" }) }, { condition = cond_math, show_condition = cond_math })
 add(
   true,
+  { trig = "larr", wordTrig = false },
+  { t({ "\\leftarrow" }) },
+  { condition = cond_math, show_condition = cond_math }
+)
+add(
+  true,
+  { trig = "rarr", wordTrig = false },
+  { t({ "\\rightarrow" }) },
+  { condition = cond_math, show_condition = cond_math }
+)
+add(
+  true,
   { trig = "!>", wordTrig = false },
   { t({ "\\mapsto" }) },
   { condition = cond_math, show_condition = cond_math }
@@ -807,7 +819,7 @@ add(true, {
   end),
 }, { condition = cond_math, show_condition = cond_math })
 add(true, {
-  trig = "\\\\(alpha|beta|gamma|Gamma|delta|Delta|epsilon|varepsilon|zeta|eta|theta|vartheta|Theta|iota|kappa|lambda|Lambda|mu|nu|xi|omicron|pi|rho|varrho|sigma|Sigma|tau|upsilon|Upsilon|phi|varphi|Phi|chi|psi|omega|Omega|parallel|perp|partial|nabla|hbar|ell|infty|oplus|ominus|otimes|oslash|square|star|dagger|vee|wedge|subseteq|subset|supseteq|supset|emptyset|exists|nexists|forall|implies|impliedby|iff|setminus|neg|lor|land|bigcup|bigcap|cdot|times|simeq|approx|leq|geq|neq|gg|ll|equiv|sim|propto|rightarrow|leftarrow|Rightarrow|Leftarrow|leftrightarrow|to|mapsto|cap|cup|in|sum|prod|exp|ln|log|det|dots|vdots|ddots|pm|mp|int|iint|iiint|oint)([A-Za-z])",
+  trig = "\\\\(alpha|beta|gamma|Gamma|delta|Delta|epsilon|varepsilon|zeta|eta|theta|vartheta|Theta|iota|kappa|lambda|Lambda|mu|nu|xi|omicron|pi|rho|varrho|sigma|Sigma|tau|upsilon|Upsilon|phi|varphi|Phi|chi|psi|omega|Omega|parallel|perp|partial|nabla|hbar|ell|infty|oplus|ominus|otimes|oslash|square|star|dagger|vee|wedge|subseteq|subset|supseteq|supset|emptyset|exists|nexists|forall|implies|impliedby|iff|setminus|neg|lor|land|bigcup|bigcap|cdot|bmod|times|simeq|approx|leq|geq|neq|gg|ll|equiv|sim|propto|rightarrow|leftarrow|Rightarrow|Leftarrow|leftrightarrow|to|mapsto|cap|cup|in|sum|prod|exp|ln|log|det|dots|vdots|ddots|pm|mp|int|iint|iiint|oint)([A-Za-z])",
   trigEngine = "ecma",
   wordTrig = false,
 }, {
@@ -1257,12 +1269,6 @@ add(
 )
 add(
   true,
-  { trig = "mod", wordTrig = false },
-  { t({ "|" }), i(1), t({ "|" }), i(2) },
-  { condition = cond_math, show_condition = cond_math }
-)
-add(
-  true,
   { trig = "(", wordTrig = false },
   { t({ "(" }), i(1), t({ ")" }), i(2) },
   { condition = cond_math, show_condition = cond_math }
@@ -1281,25 +1287,25 @@ add(
 )
 add(
   true,
-  { trig = "lr(", wordTrig = false },
+  { trig = "lr(", wordTrig = false, priority = 1001 },
   { t({ "\\left( " }), i(1), t({ " \\right) " }), i(2) },
   { condition = cond_math, show_condition = cond_math }
 )
 add(
   true,
-  { trig = "lr{", wordTrig = false },
+  { trig = "lr{", wordTrig = false, priority = 1001 },
   { t({ "\\left\\{ " }), i(1), t({ " \\right\\} " }), i(2) },
   { condition = cond_math, show_condition = cond_math }
 )
 add(
   true,
-  { trig = "lr[", wordTrig = false },
+  { trig = "lr[", wordTrig = false, priority = 1001 },
   { t({ "\\left[ " }), i(1), t({ " \\right] " }), i(2) },
   { condition = cond_math, show_condition = cond_math }
 )
 add(
   true,
-  { trig = "lr|", wordTrig = false },
+  { trig = "lr|", wordTrig = false, priority = 1001 },
   { t({ "\\left| " }), i(1), t({ " \\right| " }), i(2) },
   { condition = cond_math, show_condition = cond_math }
 )

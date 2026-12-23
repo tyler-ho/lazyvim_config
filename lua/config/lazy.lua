@@ -14,18 +14,41 @@ if not (vim.uv or vim.loop).fs_stat(lazypath) then
 end
 vim.opt.rtp:prepend(lazypath)
 
+local not_ssh = function()
+  return not require("util.env").is_ssh()
+end
+
+local function has_lua(dir)
+  for name, type in vim.fs.dir(dir) do
+    if (type == "file" or type == "link") and name:match("%.lua") then
+      return true
+    end
+  end
+  return false
+end
+-- one import for `mod` plus one for every subdirectory under it (any depth),
+-- all sharing the same cond.
+local function import_tree(mod, cond)
+  local specs = {}
+  local root = vim.fn.stdpath("config") .. "/lua/" .. mod:gsub("%.", "/")
+  if has_lua(root) then
+    specs[#specs + 1] = { import = mod, cond = cond }
+  end
+  for path, type in vim.fs.dir(root, { depth = math.huge }) do
+    if type == "directory" and has_lua(root .. "/" .. path) then
+      specs[#specs + 1] = { import = mod .. "." .. path:gsub("/", "."), cond = cond }
+    end
+  end
+  return specs
+end
+
 require("lazy").setup({
   spec = {
     -- add LazyVim and import its plugins
     { "LazyVim/LazyVim", import = "lazyvim.plugins" },
     -- import/override with your plugins
     { import = "plugins" },
-    {
-      import = "plugins.neorg",
-      cond = function()
-        return not require("util.env").is_ssh() -- skip when SSH-ing
-      end,
-    },
+    import_tree("local_plugins", not_ssh),
   },
   defaults = {
     -- By default, only LazyVim plugins will be lazy-loaded. Your custom plugins will load during startup.

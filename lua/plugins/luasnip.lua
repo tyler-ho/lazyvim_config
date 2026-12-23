@@ -5,6 +5,8 @@ return {
     require("luasnip").setup(opts)
     require("luasnip.loaders.from_lua").lazy_load({
       paths = { vim.fn.stdpath("config") .. "/snippets" },
+      -- libuv: also hot-reload when snippet files change outside Neovim
+      fs_event_providers = { autocmd = true, libuv = true },
     })
   end,
 }
